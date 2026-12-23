@@ -1,20 +1,21 @@
 import { ApiResponse } from '../../../../http/response'
 import { UpsertSecretsItem, UpsertSecretsResponse } from '../../../../types/secrets'
-import { EnvironmentContextErrorCode } from '../../../../types/errors'
+import { VaultContextErrorCode } from '../../../../types/errors'
 import { UpsertSecretsErrorCode as SharedUpsertSecretsErrorCode } from '../../../../types/errors/secrets'
-import { ProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { VaultHandlerArgs } from '../../../../types/arguments'
+import { vaultPath } from '../../../../utils/vaultTranslation'
 
-type UpsertSecretsErrorCode = SharedUpsertSecretsErrorCode | EnvironmentContextErrorCode
+type UpsertSecretsErrorCode = SharedUpsertSecretsErrorCode | VaultContextErrorCode
 
-export type UpsertSecretsArgs = ProjectEnvHandlerArgs<{
+export type UpsertSecretsArgs = VaultHandlerArgs<{
   data: Array<UpsertSecretsItem>
 }>
 
 async function setSecrets(
   args: UpsertSecretsArgs
 ): Promise<ApiResponse<UpsertSecretsResponse, UpsertSecretsErrorCode>> {
-  const { client, project, environment, data } = args
-  const path = `/v1/projects/${project}/environments/${environment}/secrets`
+  const { client, vault, data } = args
+  const path = `${vaultPath(vault)}/secrets`
 
   return await client.sendApiRequest<UpsertSecretsResponse, UpsertSecretsErrorCode>({
     method: 'PUT',

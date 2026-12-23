@@ -1,16 +1,17 @@
 import { GetWebhookErrorCode } from '../../../../types/errors/webhooks'
-import { SingleWebhookProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
 import { ApiResponse } from '../../../../http/response'
-import { EnvironmentContextErrorCode } from '../../../../types/errors'
+import { VaultContextErrorCode } from '../../../../types/errors'
+import { vaultPath } from '../../../../utils/vaultTranslation'
 
-export type DeleteWebhookArgs = SingleWebhookProjectEnvHandlerArgs<undefined>
-export type DeleteWebhookErrorCode = GetWebhookErrorCode | EnvironmentContextErrorCode
+export type DeleteWebhookArgs = SingleWebhookVaultHandlerArgs<undefined>
+export type DeleteWebhookErrorCode = GetWebhookErrorCode | VaultContextErrorCode
 
 async function deleteWebhook(
   args: DeleteWebhookArgs
 ): Promise<ApiResponse<null, DeleteWebhookErrorCode>> {
-  const { client, project, environment, webhookId } = args
-  const path = `/v1/projects/${project}/environments/${environment}/webhooks/${webhookId}`
+  const { client, vault, webhookId } = args
+  const path = `${vaultPath(vault)}/webhooks/${webhookId}`
 
   return await client.sendApiRequest<null, DeleteWebhookErrorCode>({
     method: 'DELETE',

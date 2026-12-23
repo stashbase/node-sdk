@@ -5,20 +5,21 @@ import {
   Secret,
   SecretName,
 } from '../../../../types/secrets'
-import { EnvironmentContextErrorCode } from '../../../../types/errors'
+import { VaultContextErrorCode } from '../../../../types/errors'
 import { GetSecretErrorCode as SharedGetSecretsErrorCode } from '../../../../types/errors/secrets'
-import { ProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { VaultHandlerArgs } from '../../../../types/arguments'
+import { vaultPath } from '../../../../utils/vaultTranslation'
 
-type GetSecretErrorCode = SharedGetSecretsErrorCode | EnvironmentContextErrorCode
+type GetSecretErrorCode = SharedGetSecretsErrorCode | VaultContextErrorCode
 type GetSecretResponse = Promise<ApiResponse<Secret, GetSecretErrorCode>>
 
-export type GetSecretArgs = ProjectEnvHandlerArgs<{
+export type GetSecretArgs = VaultHandlerArgs<{
   name: SecretName
   options?: GetSecretOptions
 }>
 
 async function getSecret(args: GetSecretArgs): GetSecretResponse {
-  const { client, project, environment, name } = args
+  const { client, vault, name } = args
   const omit = args.options?.omit
   const expandRefs = args.options?.expandRefs
 
@@ -38,7 +39,7 @@ async function getSecret(args: GetSecretArgs): GetSecretResponse {
 
   return await client.sendApiRequest<Secret, GetSecretErrorCode>({
     method: 'GET',
-    path: `/v1/projects/${project}/environments/${environment}/secrets/${name}`,
+    path: `${vaultPath(vault)}/secrets/${name}`,
     query: Object.keys(query).length > 0 ? query : undefined,
   })
 }

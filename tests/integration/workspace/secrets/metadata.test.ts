@@ -6,7 +6,7 @@ test('gets secret metadata', async () => {
   const client = createWorkspaceClient(process.env.VITE_TEST_WORKSPACE_API_KEY as string)
 
   const { data, error } = await client
-    .secrets({ project: workspaceTestConfig.project, environment: workspaceTestConfig.environment })
+    .secrets({ vault: workspaceTestConfig.vault })
     .getMetadata('NAME')
 
   if (error) {
@@ -22,7 +22,7 @@ test('lists secret metadata', async () => {
   const client = createWorkspaceClient(process.env.VITE_TEST_WORKSPACE_API_KEY as string)
 
   const { data, error } = await client
-    .secrets({ project: workspaceTestConfig.project, environment: workspaceTestConfig.environment })
+    .secrets({ vault: workspaceTestConfig.vault })
     .listMetadata()
 
   if (error) {

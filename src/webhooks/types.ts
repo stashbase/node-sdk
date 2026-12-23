@@ -52,34 +52,18 @@ export type Event = {
     }
 
     /**
-     * @summary Project Data.
+     * @summary Vault Data.
      */
-    project: {
+    vault: {
       /**
-       * @summary Unique Project ID.
+       * @summary Unique Vault ID.
        */
       id: string
 
       /**
-       * @summary Project Name.
+       * @summary Vault Name.
        */
       name: string
-    }
-
-    /**
-     * @summary Environment Data.
-     */
-    environment: {
-      /**
-       * @summary Unique Environment ID.
-       */
-      id: string
-
-      /**
-       * @summary Environment Name.
-       */
-      name: string
-
     }
   }
 }

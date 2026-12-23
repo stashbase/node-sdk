@@ -19,25 +19,23 @@ export type AuthedUserResponse = {
   data: AuthedUserData
 }
 
-// Environment account authentication type
-export type AuthedEnvironmentAccountData = {
+export type Permissions = Record<string, string[]>
+
+// Vault API key authentication type
+export type AuthedVaultApiKeyData = {
   id: string
   name: string
   workspace: WorkspaceData<false>
-  project: {
+  vault: {
     id: string
     name: string
-    environment: {
-      id: string
-      name: string
-    }
   }
-  permissions: Record<string, string[]>
+  permissions: Permissions
 }
 
-export type AuthedEnvironmentAccountResponse = {
-  type: 'environment_account'
-  data: AuthedEnvironmentAccountData
+export type AuthedVaultApiKeyResponse = {
+  type: 'vault_api_key'
+  data: AuthedVaultApiKeyData
 }
 
 // Service account authentication type
@@ -47,11 +45,10 @@ export type AuthedServiceAccountData = {
   workspace: WorkspaceData<false>
   access: {
     workspace: {
-      permissions: Record<string, string[]> | null
-      createdProjectPermissions: Record<string, string[]> | null
-      createdEnvironmentPermissions: Record<string, string[]> | null
+      permissions: Permissions | null
+      createdVaultPermissions: Permissions | null
     } | null
-    projectCount: number
+    vaultCount: number
   } | null
 }
 
@@ -63,5 +60,5 @@ export type AuthedServiceAccountResponse = {
 // The main union type that represents all possible auth responses
 export type CurrentAuthResponse =
   | AuthedUserResponse
-  | AuthedEnvironmentAccountResponse
+  | AuthedVaultApiKeyResponse
   | AuthedServiceAccountResponse

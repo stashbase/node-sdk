@@ -5,11 +5,12 @@ import {
   ListSecretsQueryParams,
 } from '../../../../types/secrets'
 import { ApiResponse } from '../../../../http/response'
-import { EnvironmentContextErrorCode, GenericApiErrorCode } from '../../../../types/errors'
-import { ProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { VaultContextErrorCode, GenericApiErrorCode } from '../../../../types/errors'
+import { VaultHandlerArgs } from '../../../../types/arguments'
+import { vaultPath } from '../../../../utils/vaultTranslation'
 
-type ListSecretsErrorCode = GenericApiErrorCode | EnvironmentContextErrorCode
-type ListSecretsBaseArgs = ProjectEnvHandlerArgs<{ options?: ListSecretsOptions }>
+type ListSecretsErrorCode = GenericApiErrorCode | VaultContextErrorCode
+type ListSecretsBaseArgs = VaultHandlerArgs<{ options?: ListSecretsOptions }>
 
 export type ListSecretsArgs = ListSecretsBaseArgs
 
@@ -26,7 +27,7 @@ export type ListExcludeSecretsArgs = ListSecretsBaseArgs & {
 async function listSecrets(
   args: ListSecretsBaseArgs & { only?: SecretName[]; exclude?: SecretName[] }
 ): Promise<ApiResponse<ListSecretsResponse, ListSecretsErrorCode>> {
-  const { client, project, environment } = args
+  const { client, vault } = args
   const { only, exclude } = args
 
   const omit = args.options?.omit
@@ -54,7 +55,7 @@ async function listSecrets(
   const query =
     Object.keys(queryObj).length > 0 ? (queryObj as Record<string, string | boolean>) : undefined
 
-  const path = `/v1/projects/${project}/environments/${environment}/secrets`
+  const path = `${vaultPath(vault)}/secrets`
 
   return await client.sendApiRequest<ListSecretsResponse, ListSecretsErrorCode>({
     method: 'GET',

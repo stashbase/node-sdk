@@ -1,24 +1,15 @@
 import { ApiError } from '../http/response'
 import {
-  InvalidEnvironmentIdentifierErrorCode,
-  EnvironmentNameUsesIdFormatErrorCode,
-  InvalidEnvironmentNameErrorCode,
-  NewEnvironmentNameEqualsOriginalErrorCode,
-  InvalidEnvironmentSortByErrorCode,
-  InvalidEnvironmentOrderErrorCode,
-  InvalidEnvironmentSearchErrorCode,
-} from '../types/errors/environments'
-import {
-  InvalidProjectIdentifierErrorCode,
-  ProjectNameUsesIdFormatErrorCode,
-  InvalidProjectNameErrorCode,
-  NewProjectNameEqualsOriginalErrorCode,
-  InvalidProjectPageNumberErrorCode,
-  InvalidProjectPageSizeErrorCode,
-  InvalidProjectSortByErrorCode,
-  InvalidProjectOrderErrorCode,
-  InvalidProjectSearchErrorCode,
-} from '../types/errors/projects'
+  InvalidVaultIdentifierErrorCode,
+  VaultNameUsesIdFormatErrorCode,
+  InvalidVaultNameErrorCode,
+  NewVaultNameEqualsOriginalErrorCode,
+  InvalidVaultPageNumberErrorCode,
+  InvalidVaultPageSizeErrorCode,
+  InvalidVaultSortByErrorCode,
+  InvalidVaultOrderErrorCode,
+  InvalidVaultSearchErrorCode,
+} from '../types/errors/vaults'
 import { MissingPropertiesToUpdateErrorCode, SdkErrorCode, GlobalErrorCode } from '../types/errors'
 
 export const createApiError = <TCode extends string>(args: {
@@ -43,82 +34,44 @@ export const serverTemporaryUnavailableError: ApiError<GlobalErrorCode> = create
   message: 'API service is temporarily unavailable. Please try again later.',
 })
 
-export const invalidEnvironmentIdentifierError: ApiError<InvalidEnvironmentIdentifierErrorCode> =
+export const invalidVaultIdentifierError: ApiError<InvalidVaultIdentifierErrorCode> =
   createApiError({
-    code: 'validation.invalid_environment_identifier',
+    code: 'validation.invalid_vault_identifier',
     details: {
-      nameExamples: ['staging', 'dev_copy', 'api-prod'],
-      idExample: 'env_2vKmcBluEENNfFKtXzrHBS',
+      nameExamples: ['my-vault', 'booking-app-1', 'super_app'],
+      idExample: 'vault_9Ve7ijuUMuwh9fb1j7CyBq',
     },
     message:
-      "Invalid environment identifier. Either a name or Id can be used. The name must be alphanumeric, may include underscores (_) and hyphens (-), and must be between 2 and 40 characters long. The Id must start with the prefix 'env_' followed by 22 alphanumeric characters.",
+      "Invalid vault identifier. Either a name or Id can be used. The name must be alphanumeric, may include underscores (_) and hyphens (-), and must be between 2 and 40 characters long. The Id must start with the prefix 'vault_' followed by 22 alphanumeric characters.",
   })
 
-export const invalidProjectIdentifierError: ApiError<InvalidProjectIdentifierErrorCode> =
+export const newVaultNameEqualsOriginal: ApiError<NewVaultNameEqualsOriginalErrorCode> =
   createApiError({
-    code: 'validation.invalid_project_identifier',
-    details: {
-      nameExamples: ['my-project', 'booking-app-1', 'super_app'],
-      idExample: 'proj_9Ve7ijuUMuwh9fb1j7CyBq',
-    },
-    message:
-      "Invalid project identifier. Either a name or Id can be used. The name must be alphanumeric, may include underscores (_) and hyphens (-), and must be between 2 and 40 characters long. The Id must start with the prefix 'proj_' followed by 22 alphanumeric characters.",
+    code: 'validation.new_vault_name_equals_original',
+    message: 'The new vault name cannot be the same as the original vault name.',
   })
 
-export const newProjectNameEqualsOriginal: ApiError<NewProjectNameEqualsOriginalErrorCode> =
-  createApiError({
-    code: 'validation.new_project_name_equals_original',
-    message: 'The new project name cannot be the same as the original project name.',
-  })
-
-export const projectNameUsesIdFormat: ApiError<ProjectNameUsesIdFormatErrorCode> = createApiError({
-  code: 'validation.project_name_uses_id_format',
+export const vaultNameUsesIdFormat: ApiError<VaultNameUsesIdFormatErrorCode> = createApiError({
+  code: 'validation.vault_name_uses_id_format',
   message:
-    "The provided project name appears to be in Id format. Please use a valid name format: alphanumeric, with optional underscores (_) and hyphens (-), between 2 and 40 characters long. Project names must not start with the prefix 'proj_' followed by 22 alphanumeric characters.",
+    "The provided vault name appears to be in Id format. Please use a valid name format: alphanumeric, with optional underscores (_) and hyphens (-), between 2 and 40 characters long. Vault names must not start with the prefix 'vault_' followed by 22 alphanumeric characters.",
   details: {
-    validNameExamples: ['my-project', 'booking-app-1', 'super_app'],
-    invalidNameExamples: ['proj_nVe7ijuUMuwh9fb1j7CyBq', 'proj_2vKmcBluEENNfFKtXzrHBS'],
+    validNameExamples: ['my-vault', 'booking-app-1', 'super_app'],
+    invalidNameExamples: ['vault_nVe7ijuUMuwh9fb1j7CyBq', 'vault_2vKmcBluEENNfFKtXzrHBS'],
   },
 })
 
-export const environmentNameUsesIdFormatError: ApiError<EnvironmentNameUsesIdFormatErrorCode> =
-  createApiError({
-    code: 'validation.environment_name_uses_id_format',
-    message:
-      "The provided environment name appears to be in Id format. Please use a valid name format: alphanumeric, with optional underscores (_) and hyphens (-), between 2 and 40 characters long. Environment names must not start with the prefix 'env_' followed by 22 alphanumeric characters.",
-    details: {
-      validNameExamples: ['staging', 'dev_copy', 'api-prod'],
-      invalidNameExamples: ['env_pTFmJBTuEENNfFKtXzrMQG', 'env_9Ve7ijuUMuwh9fb1j7CyBq'],
-    },
-  })
-
-export const invalidEnvironmentName: ApiError<InvalidEnvironmentNameErrorCode> = createApiError({
-  code: 'validation.invalid_environment_name',
+export const invalidVaultName: ApiError<InvalidVaultNameErrorCode> = createApiError({
+  code: 'validation.invalid_vault_name',
   message:
-    'Environment name must be alphanumeric and may include underscores (_) and hyphens (-), with a minimum of 2 and a maximum of 40 characters.',
+    'Vault name must be alphanumeric and may include underscores (_) and hyphens (-), with a minimum of 2 and a maximum of 40 characters.',
   details: {
-    validNameExamples: ['staging', 'dev_copy', 'api-prod'],
-    invalidNameExamples: ['#dev', 'api dev', `dev's`],
+    validNameExamples: ['my-vault', 'booking-app-1', 'super_app'],
+    invalidNameExamples: ['super vault', '#app-1', `joe's app`],
   },
 })
 
-export const newEnvironmentNameEqualsOriginal: ApiError<NewEnvironmentNameEqualsOriginalErrorCode> =
-  createApiError({
-    code: 'validation.new_environment_name_equals_original',
-    message: 'The new environment name cannot be the same as the original environment name.',
-  })
-
-export const invalidProjectName: ApiError<InvalidProjectNameErrorCode> = createApiError({
-  code: 'validation.invalid_project_name',
-  message:
-    'Project name must be alphanumeric and may include underscores (_) and hyphens (-), with a minimum of 2 and a maximum of 40 characters.',
-  details: {
-    validNameExamples: ['my-project', 'booking-app-1', 'super_app'],
-    invalidNameExamples: ['super project', '#app-1', `joe's app`],
-  },
-})
-
-export const invalidProjectPageError: ApiError<InvalidProjectPageNumberErrorCode> = createApiError({
+export const invalidVaultPageError: ApiError<InvalidVaultPageNumberErrorCode> = createApiError({
   code: 'validation.invalid_page',
   message: 'Page number must be a number between 1 and 1000.',
   details: {
@@ -128,7 +81,7 @@ export const invalidProjectPageError: ApiError<InvalidProjectPageNumberErrorCode
   },
 })
 
-export const invalidProjectPageSizeError: ApiError<InvalidProjectPageSizeErrorCode> =
+export const invalidVaultPageSizeError: ApiError<InvalidVaultPageSizeErrorCode> =
   createApiError({
     code: 'validation.invalid_page_size',
     message: 'Page size must be a number between 2 and 30, defaulting to 10.',
@@ -139,15 +92,15 @@ export const invalidProjectPageSizeError: ApiError<InvalidProjectPageSizeErrorCo
     },
   })
 
-export const invalidProjectSortByError: ApiError<InvalidProjectSortByErrorCode> = createApiError({
+export const invalidVaultSortByError: ApiError<InvalidVaultSortByErrorCode> = createApiError({
   code: 'validation.invalid_sort_by',
-  message: 'Sort by field must be one of: name, createdAt, or environmentCount.',
+  message: 'Sort by field must be one of: name, createdAt, or updatedAt.',
   details: {
-    allowedValues: ['name', 'createdAt', 'environmentCount'],
+    allowedValues: ['name', 'createdAt', 'updatedAt'],
   },
 })
 
-export const invalidProjectOrderError: ApiError<InvalidProjectOrderErrorCode> = createApiError({
+export const invalidVaultOrderError: ApiError<InvalidVaultOrderErrorCode> = createApiError({
   code: 'validation.invalid_order',
   message: 'Order must be either "asc" or "desc".',
   details: {
@@ -155,44 +108,15 @@ export const invalidProjectOrderError: ApiError<InvalidProjectOrderErrorCode> = 
   },
 })
 
-export const invalidProjectSearchError: ApiError<InvalidProjectSearchErrorCode> = createApiError({
+export const invalidVaultSearchError: ApiError<InvalidVaultSearchErrorCode> = createApiError({
   code: 'validation.invalid_search',
   message:
     'Search value must be alphanumeric and may include underscores (_) and hyphens (-), with a minimum of 2 and a maximum of 40 characters.',
   details: {
-    validSearchExamples: ['my-project', 'booking-app-1', 'super_app'],
-    invalidSearchExamples: ['super project', '#app-1', `joe's app`],
+    validSearchExamples: ['my-vault', 'booking-app-1', 'super_app'],
+    invalidSearchExamples: ['super vault', '#app-1', `joe's app`],
   },
 })
-
-export const invalidEnvironmentSortByError: ApiError<InvalidEnvironmentSortByErrorCode> =
-  createApiError({
-    code: 'validation.invalid_sort_by',
-    message: 'Sort by field must be one of: name or createdAt or secretCount. Defaulting to name.',
-    details: {
-      allowedValues: ['name', 'createdAt', 'secretCount'],
-    },
-  })
-
-export const invalidEnvironmentOrderError: ApiError<InvalidEnvironmentOrderErrorCode> =
-  createApiError({
-    code: 'validation.invalid_order',
-    message: 'Order must be either "asc" or "desc".',
-    details: {
-      allowedValues: ['asc', 'desc'],
-    },
-  })
-
-export const invalidEnvironmentSearchError: ApiError<InvalidEnvironmentSearchErrorCode> =
-  createApiError({
-    code: 'validation.invalid_search',
-    message:
-      'Search value must be alphanumeric and may include underscores (_) and hyphens (-), with a minimum of 2 and a maximum of 40 characters.',
-    details: {
-      validSearchExamples: ['staging', 'dev_copy', 'api-prod'],
-      invalidSearchExamples: ['#dev', 'api dev', `dev's`],
-    },
-  })
 
 export const missingPropertiesToUpdateError: ApiError<MissingPropertiesToUpdateErrorCode> =
   createApiError({

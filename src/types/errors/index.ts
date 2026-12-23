@@ -11,15 +11,9 @@ export type SdkErrorCode = 'server.connection_failed' | 'request.aborted' | 'req
 export type GenericApiErrorCode = GlobalErrorCode | SdkErrorCode
 
 export type MissingPropertiesToUpdateErrorCode = 'validation.missing_properties_to_update'
-export type ProjectNotFoundErrorCode = 'resource.project_not_found'
-export type EnvironmentNotFoundErrorCode = 'resource.environment_not_found'
+export type VaultNotFoundErrorCode = 'resource.vault_not_found'
 
-export type ProjectContextErrorCode =
+export type VaultContextErrorCode =
   | GenericApiErrorCode
-  | ProjectNotFoundErrorCode
-  | 'validation.invalid_project_identifier'
-
-export type EnvironmentContextErrorCode =
-  | ProjectContextErrorCode
-  | EnvironmentNotFoundErrorCode
-  | 'validation.invalid_environment_identifier'
+  | VaultNotFoundErrorCode
+  | 'validation.invalid_vault_identifier'

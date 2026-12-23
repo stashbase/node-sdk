@@ -1,5 +1,5 @@
 import { assert, describe, test, vi, afterEach } from 'vitest'
-import { createEnvironmentClient, createWorkspaceClient } from '../../../src'
+import { createVaultClient, createWorkspaceClient } from '../../../src'
 
 const successResponse = () =>
   new Response(JSON.stringify([]), {
@@ -21,8 +21,7 @@ describe('webhooks.list', () => {
 
     await client
       .webhooks({
-        project: 'proj_9Ve7ijuUMuwh9fb1j7CyBq',
-        environment: 'env_2vKmcBluEENNfFKtXzrHBS',
+        vault: 'vault_9Ve7ijuUMuwh9fb1j7CyBq',
       })
       .list({ sortBy: 'updatedAt', order: 'asc' })
 
@@ -33,12 +32,12 @@ describe('webhooks.list', () => {
     })
   })
 
-  test('environment client forwards sort and order query params', async () => {
+  test('vault client forwards sort and order query params', async () => {
     const beforeRequest = vi.fn()
     const fetchMock = vi.fn().mockResolvedValue(successResponse())
     vi.stubGlobal('fetch', fetchMock)
 
-    const client = createEnvironmentClient('test-key', { hooks: { beforeRequest } })
+    const client = createVaultClient('test-key', { hooks: { beforeRequest } })
 
     await client.webhooks.list({ sortBy: 'enabled', order: 'desc' })
 
@@ -58,8 +57,7 @@ describe('webhooks.list', () => {
 
     await client
       .webhooks({
-        project: 'proj_9Ve7ijuUMuwh9fb1j7CyBq',
-        environment: 'env_2vKmcBluEENNfFKtXzrHBS',
+        vault: 'vault_9Ve7ijuUMuwh9fb1j7CyBq',
       })
       .list()
 
@@ -67,11 +65,11 @@ describe('webhooks.list', () => {
     assert.equal(beforeRequest.mock.calls[0][0].query, undefined)
   })
 
-  test('environment client rejects invalid sort values before sending a request', async () => {
+  test('vault client rejects invalid sort values before sending a request', async () => {
     const fetchMock = vi.fn().mockResolvedValue(successResponse())
     vi.stubGlobal('fetch', fetchMock)
 
-    const client = createEnvironmentClient('test-key')
+    const client = createVaultClient('test-key')
     const response = await client.webhooks.list({ sortBy: 'invalid' as never })
 
     assert.equal(response.error?.code, 'validation.invalid_sort_by')

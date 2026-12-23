@@ -1,26 +1,26 @@
 import { ApiResponse } from '../../../../http/response'
 import { ListWebhooksOptions, ListWebhooksResponse } from '../../../../types/webhooks'
-import { EnvironmentContextErrorCode, ProjectContextErrorCode } from '../../../../types/errors'
-import { ProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { VaultContextErrorCode } from '../../../../types/errors'
+import { VaultHandlerArgs } from '../../../../types/arguments'
 import { InvalidWebhookIdErrorCode } from '../../../../types/errors/webhooks'
 import {
   InvalidWebhookOrderErrorCode,
   InvalidWebhookSortByErrorCode,
 } from '../../../../types/errors/webhooks'
 import { stringToSnakeCase } from '../../../../utils/serializer'
+import { vaultPath } from '../../../../utils/vaultTranslation'
 
 export type ListWebhooksErrorCode =
-  | ProjectContextErrorCode
-  | EnvironmentContextErrorCode
+  | VaultContextErrorCode
   | InvalidWebhookIdErrorCode
   | InvalidWebhookSortByErrorCode
   | InvalidWebhookOrderErrorCode
 
 async function listWebhooks(
-  args: ProjectEnvHandlerArgs<{ options?: ListWebhooksOptions }>
+  args: VaultHandlerArgs<{ options?: ListWebhooksOptions }>
 ): Promise<ApiResponse<ListWebhooksResponse, ListWebhooksErrorCode>> {
-  const { client, project, environment, options } = args
-  const path = `/v1/projects/${project}/environments/${environment}/webhooks`
+  const { client, vault, options } = args
+  const path = `${vaultPath(vault)}/webhooks`
   const query: Record<string, string | number | boolean> = {}
 
   if (options?.sortBy) {

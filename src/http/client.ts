@@ -1,6 +1,7 @@
 import fetchWithRetry from './retry'
 import { responseFailure, responseSuccess, type ApiError } from './response'
 import { toCamelCase, toSnakeCase } from '../utils/serializer'
+import { toVaultError } from '../utils/vaultTranslation'
 
 declare const __SDK_VERSION__: string
 declare const __SDK_DEV_API_URL__: string
@@ -483,7 +484,7 @@ export class HttpClient {
       }
 
       const formattedError = error instanceof Error ? error : toCamelCase(error)
-      const apiError = parseError(formattedError) as ApiError<E>
+      const apiError = toVaultError(parseError(formattedError)) as ApiError<E>
       return responseFailure<E>(apiError, status)
     }
   }

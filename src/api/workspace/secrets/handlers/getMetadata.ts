@@ -1,23 +1,24 @@
 import { ApiResponse } from '../../../../http/response'
-import { EnvironmentContextErrorCode } from '../../../../types/errors'
+import { VaultContextErrorCode } from '../../../../types/errors'
 import { GetSecretErrorCode as SharedGetSecretErrorCode } from '../../../../types/errors/secrets'
-import { ProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { VaultHandlerArgs } from '../../../../types/arguments'
 import { GetSecretMetadataResponse, SecretName } from '../../../../types/secrets'
+import { vaultPath } from '../../../../utils/vaultTranslation'
 
-type GetSecretMetadataErrorCode = SharedGetSecretErrorCode | EnvironmentContextErrorCode
+type GetSecretMetadataErrorCode = SharedGetSecretErrorCode | VaultContextErrorCode
 
-export type GetSecretMetadataArgs = ProjectEnvHandlerArgs<{
+export type GetSecretMetadataArgs = VaultHandlerArgs<{
   name: SecretName
 }>
 
 async function getSecretMetadata(
   args: GetSecretMetadataArgs
 ): Promise<ApiResponse<GetSecretMetadataResponse, GetSecretMetadataErrorCode>> {
-  const { client, project, environment, name } = args
+  const { client, vault, name } = args
 
   return await client.sendApiRequest<GetSecretMetadataResponse, GetSecretMetadataErrorCode>({
     method: 'GET',
-    path: `/v1/projects/${project}/environments/${environment}/secrets/${name}/metadata`,
+    path: `${vaultPath(vault)}/secrets/${name}/metadata`,
   })
 }
 

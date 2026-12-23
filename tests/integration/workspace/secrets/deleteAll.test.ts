@@ -6,7 +6,7 @@ test('deletes all secrets', async () => {
   const client = createWorkspaceClient(process.env.VITE_TEST_WORKSPACE_API_KEY as string)
 
   const { data, error } = await client
-    .secrets({ project: workspaceTestConfig.project, environment: workspaceTestConfig.environment })
+    .secrets({ vault: workspaceTestConfig.vault })
     .deleteAll()
 
   if (error) {

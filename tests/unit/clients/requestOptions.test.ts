@@ -1,5 +1,5 @@
 import { assert, describe, test, vi } from 'vitest'
-import { createEnvironmentClient, createWorkspaceClient } from '../../../src'
+import { createVaultClient, createWorkspaceClient } from '../../../src'
 
 describe('client request options', () => {
   test('applies timeout and cancellation options to a scoped workspace request', async () => {
@@ -23,11 +23,11 @@ describe('client request options', () => {
     assert.equal(beforeRequest.mock.calls[0][0].timeoutMs, 20)
   })
 
-  test('does not mutate the original environment client request options', async () => {
+  test('does not mutate the original vault client request options', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(
-        new Response(JSON.stringify({ data: { scope: 'environment' } }), {
+        new Response(JSON.stringify({ data: { scope: 'vault' } }), {
           status: 200,
           headers: { 'Content-Type': 'application/json' },
         })
@@ -35,7 +35,7 @@ describe('client request options', () => {
     )
 
     const beforeRequest = vi.fn()
-    const client = createEnvironmentClient('test-api-key', { hooks: { beforeRequest } })
+    const client = createVaultClient('test-api-key', { hooks: { beforeRequest } })
 
     await client.withRequestOptions({ timeoutMs: 20 }).whoami()
     await client.whoami()

@@ -1,4 +1,4 @@
-import { invalidEnvironmentIdentifierError, invalidProjectIdentifierError } from '../../../errors'
+import { invalidVaultIdentifierError } from '../../../errors'
 import {
   invalidWebhookOrderError,
   invalidWebhookIdError,
@@ -14,12 +14,11 @@ import { HttpClient } from '../../../http/client'
 import { responseFailure } from '../../../http/response'
 import { CreateWebhookData, ListWebhooksOptions, UpdateWebhookData } from '../../../types/webhooks'
 import {
-  isValidEnvironmentIdentifier,
   isValidWebhookDescription,
   isValidWebhookId,
   isValidWebhookLogId,
   isValidWebhookUrl,
-  isValidProjectIdentifier,
+  isValidVaultIdentifier,
 } from '../../../utils/inputValidation'
 import { createWebhook } from './handlers/create'
 import { deleteWebhook } from './handlers/delete'
@@ -35,35 +34,28 @@ import { updateWebhookStatus } from './handlers/updateStatus'
 
 export class WebhooksAPI {
   private httpClient: HttpClient
-  public project: string
-  public environment: string
+  public vault: string
 
-  public constructor(httpClient: HttpClient, project: string, environment: string) {
+  public constructor(httpClient: HttpClient, vault: string) {
     this.httpClient = httpClient
-    this.project = project
-    this.environment = environment
+    this.vault = vault
   }
 
   private getHandlerArgs() {
-    return { client: this.httpClient, project: this.project, environment: this.environment }
+    return { client: this.httpClient, vault: this.vault }
   }
 
-  private validateIdentifiers() {
-    const { project, environment } = this
+  private validateIdentifier() {
+    const { vault } = this
 
-    if (!isValidProjectIdentifier(project)) {
-      const error = invalidProjectIdentifierError
-      return error
-    }
-
-    if (!isValidEnvironmentIdentifier(environment)) {
-      const error = invalidEnvironmentIdentifierError
+    if (!isValidVaultIdentifier(vault)) {
+      const error = invalidVaultIdentifierError
       return error
     }
   }
 
-  private validateIdentifiersWithWebhookId(webhookId: string) {
-    const validationError = this.validateIdentifiers()
+  private validateIdentifierWithWebhookId(webhookId: string) {
+    const validationError = this.validateIdentifier()
     if (validationError) return validationError
 
     if (!isValidWebhookId(webhookId)) {
@@ -75,20 +67,19 @@ export class WebhooksAPI {
   private getSingleWebhookHandlerArgs(webhookId: string) {
     return {
       client: this.httpClient,
-      project: this.project,
-      environment: this.environment,
+      vault: this.vault,
       webhookId,
     }
   }
 
   /**
-   * Lists all webhooks for a specific project and environment.
+   * Lists all webhooks for a specific vault.
    *
    * @param options - Optional sort parameters for the list request.
    * @returns A promise that resolves to an array of webhook objects or an error response.
    */
   public async list(options?: ListWebhooksOptions) {
-    const validationError = this.validateIdentifiers()
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     if (options?.sortBy) {
@@ -120,7 +111,7 @@ export class WebhooksAPI {
    * @returns A promise that resolves to an array of webhook log objects with pagination metadata or an error response.
    */
   async listLogs(webhookId: string, options?: ListWebhookLogsOptions) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     if (options?.page !== undefined) {
@@ -156,7 +147,7 @@ export class WebhooksAPI {
    * @returns A promise that resolves to the webhook log details or an error response.
    */
   async getLog(webhookId: string, webhookLogId: string) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     if (!isValidWebhookLogId(webhookLogId)) {
@@ -171,14 +162,14 @@ export class WebhooksAPI {
   }
 
   /**
-   * Retrieves a single webhook by its id from a specific project and environment.
+   * Retrieves a single webhook by its id from a specific vault.
    *
    * @param webhookId - The id of the webhook to retrieve.
    * @param includeSecret - Whether to include the webhook secret in the response.
    * @returns A promise that resolves to the webhook object identifiers (id, name) or an error response.
    */
   async get(webhookId: string, includeSecret?: boolean) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     if (!isValidWebhookId(webhookId)) {
@@ -193,13 +184,13 @@ export class WebhooksAPI {
   }
 
   /**
-   * Creates a new webhook in a specific project and environment.
+   * Creates a new webhook in a specific vault.
    *
    * @param data - The webhook data to create.
    * @returns A promise that resolves to the created webhook object or an error response.
    */
   async create(data: CreateWebhookData) {
-    const validationError = this.validateIdentifiers()
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     const isValidUrl = isValidWebhookUrl(data.url)
@@ -225,13 +216,13 @@ export class WebhooksAPI {
   }
 
   /**
-   * Enables a webhook in a specific project and environment.
+   * Enables a webhook in a specific vault.
    *
    * @param webhookId - The id of the webhook to enable.
    * @returns A promise that resolves to the updated webhook object or an error response.
    */
   async enable(webhookId: string) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     return await updateWebhookStatus({
@@ -241,13 +232,13 @@ export class WebhooksAPI {
   }
 
   /**
-   * Disables a webhook in a specific project and environment.
+   * Disables a webhook in a specific vault.
    *
    * @param webhookId - The id of the webhook to disable.
    * @returns A promise that resolves to the updated webhook object or an error response.
    */
   async disable(webhookId: string) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     return await updateWebhookStatus({
@@ -257,14 +248,14 @@ export class WebhooksAPI {
   }
 
   /**
-   * Updates an existing webhook in a specific project and environment.
+   * Updates an existing webhook in a specific vault.
    *
    * @param webhookId - The id of the webhook to update.
    * @param data - The webhook data to update.
    * @returns A promise that resolves to the updated webhook object or an error response.
    */
   async update(webhookId: string, data: UpdateWebhookData) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     if (data.url === undefined && data.description === undefined) {
@@ -297,52 +288,52 @@ export class WebhooksAPI {
   }
 
   /**
-   * Tests a webhook in a specific project and environment.
+   * Tests a webhook in a specific vault.
    *
    * @param webhookId - The id of the webhook to test.
    * @returns A promise that resolves to the test result or an error response.
    */
   async test(webhookId: string) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     return await testWebhook(this.getSingleWebhookHandlerArgs(webhookId))
   }
 
   /**
-   * Deletes a webhook from a specific project and environment.
+   * Deletes a webhook from a specific vault.
    *
    * @param webhookId - The id of the webhook to delete.
    * @returns A promise that resolves to null on success or an error response.
    */
   async delete(webhookId: string) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     return await deleteWebhook(this.getSingleWebhookHandlerArgs(webhookId))
   }
 
   /**
-   * Retrieves the signing secret for a specific webhook in a project and environment.
+   * Retrieves the signing secret for a specific webhook in a vault.
    *
    * @param webhookId - The id of the webhook.
    * @returns A promise that resolves to the signing secret or an error response.
    */
   async getSigningSecret(webhookId: string) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     return await getWebhookSigningSecret(this.getSingleWebhookHandlerArgs(webhookId))
   }
 
   /**
-   * Rotates the signing secret for a specific webhook in a project and environment.
+   * Rotates the signing secret for a specific webhook in a vault.
    *
    * @param webhookId - The id of the webhook.
    * @returns A promise that resolves to the new signing secret or an error response.
    */
   async rotateSigningSecret(webhookId: string) {
-    const validationError = this.validateIdentifiersWithWebhookId(webhookId)
+    const validationError = this.validateIdentifierWithWebhookId(webhookId)
     if (validationError) return responseFailure(validationError)
 
     return await rotateWebhookSigningSecret(this.getSingleWebhookHandlerArgs(webhookId))

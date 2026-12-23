@@ -7,8 +7,7 @@ test('updates secrets', async () => {
 
   const { data, error } = await client
     .secrets({
-      project: workspaceTestConfig.project,
-      environment: workspaceTestConfig.environment,
+      vault: workspaceTestConfig.vault,
     })
     .update([
       {

@@ -1,8 +1,9 @@
 import { ApiResponse } from '../../../../http/response'
 import { ListWebhookLogsResponse } from '../../../../types/webhooks'
 import { ListWebhookLogsErrorCode as SharedListWebhookLogsErrorCode } from '../../../../types/errors/webhooks'
-import { EnvironmentContextErrorCode } from '../../../../types/errors'
-import { SingleWebhookProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { VaultContextErrorCode } from '../../../../types/errors'
+import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
+import { vaultPath } from '../../../../utils/vaultTranslation'
 
 export type ListWebhookLogsOptions = {
   /** The page number. */
@@ -11,12 +12,12 @@ export type ListWebhookLogsOptions = {
   pageSize?: number
 }
 
-export type ListWebhookLogsErrorCode = SharedListWebhookLogsErrorCode | EnvironmentContextErrorCode
+export type ListWebhookLogsErrorCode = SharedListWebhookLogsErrorCode | VaultContextErrorCode
 
 async function listWebhookLogs(
-  args: SingleWebhookProjectEnvHandlerArgs<{ options?: ListWebhookLogsOptions }>
+  args: SingleWebhookVaultHandlerArgs<{ options?: ListWebhookLogsOptions }>
 ): Promise<ApiResponse<ListWebhookLogsResponse, ListWebhookLogsErrorCode>> {
-  const { client, webhookId, project, environment, options } = args
+  const { client, webhookId, vault, options } = args
 
   const query: Record<string, string | number> = {}
 
@@ -28,7 +29,7 @@ async function listWebhookLogs(
     query.page_size = options.pageSize
   }
 
-  const path = `/v1/projects/${project}/environments/${environment}/webhooks/${webhookId}/logs`
+  const path = `${vaultPath(vault)}/webhooks/${webhookId}/logs`
 
   return await client.sendApiRequest<ListWebhookLogsResponse, ListWebhookLogsErrorCode>({
     method: 'GET',
