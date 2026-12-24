@@ -3,7 +3,7 @@ import { ApiResponse } from '../../../../http/response'
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { LoadVaultOptions } from '../../../../types/vaults'
 import { loadSecrets } from '../../../../utils/loadSecrets'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export async function loadVault(
   client: HttpClient,

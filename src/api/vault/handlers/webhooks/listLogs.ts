@@ -29,7 +29,7 @@ async function listWebhookLogs(
 
   return await client.sendApiRequest<ListWebhookLogsResponse, ListWebhookLogsErrorCode>({
     method: 'GET',
-    path: `/v1/environment/webhooks/${args.webhookId}/logs`,
+    path: `/v1/vault/webhooks/${args.webhookId}/logs`,
     query: Object.keys(query).length > 0 ? query : undefined,
   })
 }

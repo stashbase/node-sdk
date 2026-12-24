@@ -246,7 +246,7 @@ describe('HttpClient hooks', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const client = createHttpClient({ authorization: { apiKey: 'test-key' }, retries: 3 })
-    await client.sendApiRequest({ method: 'POST', path: '/v1/projects', data: { name: 'demo' } })
+    await client.sendApiRequest({ method: 'POST', path: '/v1/vaults', data: { name: 'demo' } })
 
     assert.equal(fetchMock.mock.calls.length, 1)
   })

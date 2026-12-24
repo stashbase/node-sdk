@@ -2,7 +2,7 @@ import { ApiResponse } from '../../../../http/response'
 import { VaultContextErrorCode, GenericApiErrorCode } from '../../../../types/errors'
 import { VaultHandlerArgs } from '../../../../types/arguments'
 import { ListSecretsMetadataResponse } from '../../../../types/secrets'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type ListSecretsMetadataErrorCode = GenericApiErrorCode | VaultContextErrorCode
 

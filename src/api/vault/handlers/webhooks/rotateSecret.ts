@@ -12,7 +12,7 @@ async function rotateWebhookSigningSecret(
 ): Promise<ApiResponse<WebhookSigningSecret, RotateWebhookSigningSecretErrorCode>> {
   return await client.sendApiRequest<WebhookSigningSecret, RotateWebhookSigningSecretErrorCode>({
     method: 'POST',
-    path: `/v1/environment/webhooks/${webhookId}/signing-secret`,
+    path: `/v1/vault/webhooks/${webhookId}/signing-secret`,
   })
 }
 

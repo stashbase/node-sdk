@@ -2,7 +2,7 @@ import { GetWebhookErrorCode } from '../../../../types/errors/webhooks'
 import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
 import { ApiResponse } from '../../../../http/response'
 import { VaultContextErrorCode } from '../../../../types/errors'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type DeleteWebhookArgs = SingleWebhookVaultHandlerArgs<undefined>
 export type DeleteWebhookErrorCode = GetWebhookErrorCode | VaultContextErrorCode

@@ -8,7 +8,7 @@ import {
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { GetSecretErrorCode as SharedGetSecretsErrorCode } from '../../../../types/errors/secrets'
 import { VaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type GetSecretErrorCode = SharedGetSecretsErrorCode | VaultContextErrorCode
 type GetSecretResponse = Promise<ApiResponse<Secret, GetSecretErrorCode>>

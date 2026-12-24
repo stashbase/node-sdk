@@ -29,7 +29,7 @@ async function getSecret(
     }
   }
 
-  const path = `/v1/environment/secrets/${name}`
+  const path = `/v1/vault/secrets/${name}`
 
   return client.sendApiRequest<GetSecretResponse, GetSecretErrorCode>({
     method: 'GET',

@@ -8,7 +8,7 @@ type DeleteAllSecretsErrorCode = GenericApiErrorCode
 async function deleteAllVaultSecrets(
   client: HttpClient
 ): Promise<ApiResponse<DeleteAllSecretsResponse, DeleteAllSecretsErrorCode>> {
-  const path = '/v1/environment/secrets/delete/all'
+  const path = '/v1/vault/secrets/delete/all'
 
   return client.sendApiRequest<DeleteAllSecretsResponse, DeleteAllSecretsErrorCode>({
     method: 'POST',

@@ -45,7 +45,7 @@ async function listSecrets(
   const query =
     Object.keys(queryObj).length > 0 ? (queryObj as Record<string, string | boolean>) : undefined
 
-  const path = '/v1/environment/secrets'
+  const path = '/v1/vault/secrets'
 
   return client.sendApiRequest<ListSecretsResponse, ListSecretsErrorCode>({
     method: 'GET',

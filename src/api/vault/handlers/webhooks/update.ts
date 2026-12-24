@@ -17,7 +17,7 @@ async function updateWebhook(
 
   return await client.sendApiRequest<null, UpdateWebhookErrorCode>({
     method: 'PATCH',
-    path: `/v1/environment/webhooks/${webhookId}`,
+    path: `/v1/vault/webhooks/${webhookId}`,
     data,
   })
 }

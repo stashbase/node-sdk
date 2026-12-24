@@ -9,7 +9,6 @@ import {
 } from '../../../../types/errors/vaults'
 import { GenericApiErrorCode } from '../../../../types/errors'
 import { Vault } from '../../../../types/vaults'
-import { ApiVault, mapResponse, toVault } from '../../../../utils/vaultTranslation'
 
 type CreateVaultErrorCode =
   | GenericApiErrorCode
@@ -28,12 +27,9 @@ export async function createVault(
   client: HttpClient,
   data: CreateVaultData
 ): Promise<ApiResponse<Vault, CreateVaultErrorCode>> {
-  const response = await client.sendApiRequest<ApiVault, CreateVaultErrorCode>({
+  return await client.sendApiRequest<Vault, CreateVaultErrorCode>({
     method: 'POST',
-    path: '/v1/projects',
-    // a vault keeps its secrets in one hidden environment
-    data: { ...data, createDefaultEnvironment: true },
+    path: '/v1/vaults',
+    data,
   })
-
-  return mapResponse(response, toVault)
 }

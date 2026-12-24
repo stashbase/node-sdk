@@ -3,7 +3,7 @@ import { ListWebhookLogsResponse } from '../../../../types/webhooks'
 import { ListWebhookLogsErrorCode as SharedListWebhookLogsErrorCode } from '../../../../types/errors/webhooks'
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type ListWebhookLogsOptions = {
   /** The page number. */

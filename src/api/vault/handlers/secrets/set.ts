@@ -16,7 +16,7 @@ async function setSecrets(
 ): Promise<ApiResponse<UpsertSecretsResponse, UpsertSecretsErrorCode>> {
   return await client.sendApiRequest<UpsertSecretsResponse, UpsertSecretsErrorCode>({
     method: 'PUT',
-    path: '/v1/environment/secrets',
+    path: '/v1/vault/secrets',
     data,
   })
 }

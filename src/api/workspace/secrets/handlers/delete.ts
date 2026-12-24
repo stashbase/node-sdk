@@ -3,7 +3,7 @@ import { DeleteSecretsResponse, SecretName } from '../../../../types/secrets'
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { DeleteSecretsErrorCode as SharedDeleteSecretsErrorCode } from '../../../../types/errors/secrets'
 import { VaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type DeleteSecretsErrorCode = SharedDeleteSecretsErrorCode | VaultContextErrorCode
 

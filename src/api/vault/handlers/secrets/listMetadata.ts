@@ -8,7 +8,7 @@ async function listSecretsMetadata(
 ): Promise<ApiResponse<ListSecretsMetadataResponse, ListSecretsErrorCode>> {
   return client.sendApiRequest<ListSecretsMetadataResponse, ListSecretsErrorCode>({
     method: 'GET',
-    path: '/v1/environment/secrets/metadata',
+    path: '/v1/vault/secrets/metadata',
   })
 }
 

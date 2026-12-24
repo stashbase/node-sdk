@@ -2,7 +2,7 @@ import { ApiResponse } from '../../../../http/response'
 import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
 import { GetWebhookErrorCode as SharedGetWebhookErrorCode } from '../../../../types/errors/webhooks'
 import { VaultContextErrorCode } from '../../../../types/errors'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type UpdateWebhookStatusArgs = SingleWebhookVaultHandlerArgs<{ enabled: boolean }>
 

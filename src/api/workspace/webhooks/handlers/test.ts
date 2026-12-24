@@ -3,7 +3,7 @@ import { TestWebhookResponse } from '../../../../types/webhooks'
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
 import { GetWebhookErrorCode as SharedGetWebhookErrorCode } from '../../../../types/errors/webhooks'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type TestWebhookArgs = SingleWebhookVaultHandlerArgs<undefined>
 

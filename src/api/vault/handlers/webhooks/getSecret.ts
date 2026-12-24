@@ -12,7 +12,7 @@ async function getWebhookSigningSecret(
 ): Promise<ApiResponse<WebhookSigningSecret, GetWebhookSigningSecretErrorCode>> {
   return await client.sendApiRequest<WebhookSigningSecret, GetWebhookSigningSecretErrorCode>({
     method: 'GET',
-    path: `/v1/environment/webhooks/${webhookId}/signing-secret`,
+    path: `/v1/vault/webhooks/${webhookId}/signing-secret`,
   })
 }
 

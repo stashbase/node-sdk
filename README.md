@@ -300,7 +300,7 @@ Also changed:
 - IDs of vaults start with `vault_`. IDs that start with `proj_` are still accepted.
 - `whoami()` returns the type `vault_api_key` instead of `environment_account`, with a `vault` instead of a `project`.
 - `searchSecrets()` no longer returns `environments`.
-- Events returned by `verifyWebhook()` have `data.vault` instead of `data.project` and `data.environment`. The body Stashbase sends has not changed.
+- Events returned by `verifyWebhook()` have `data.vault` instead of `data.project` and `data.environment`. The body Stashbase sends has changed the same way.
 
 API keys you already have keep working.
 

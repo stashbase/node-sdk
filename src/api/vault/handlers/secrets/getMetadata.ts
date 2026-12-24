@@ -9,7 +9,7 @@ async function getSecretMetadata(
 ): Promise<ApiResponse<GetSecretMetadataResponse, GetSecretErrorCode>> {
   return client.sendApiRequest<GetSecretMetadataResponse, GetSecretErrorCode>({
     method: 'GET',
-    path: `/v1/environment/secrets/${name}/metadata`,
+    path: `/v1/vault/secrets/${name}/metadata`,
   })
 }
 

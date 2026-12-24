@@ -3,7 +3,7 @@ import { VaultContextErrorCode } from '../../../../types/errors'
 import { GetSecretErrorCode as SharedGetSecretErrorCode } from '../../../../types/errors/secrets'
 import { VaultHandlerArgs } from '../../../../types/arguments'
 import { GetSecretMetadataResponse, SecretName } from '../../../../types/secrets'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type GetSecretMetadataErrorCode = SharedGetSecretErrorCode | VaultContextErrorCode
 

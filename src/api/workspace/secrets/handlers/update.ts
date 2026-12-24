@@ -3,7 +3,7 @@ import { UpdateSecretsItem, UpdateSecretsResponse } from '../../../../types/secr
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { UpdateSecretsErrorCode as SharedUpdateSecretsErrorCode } from '../../../../types/errors/secrets'
 import { VaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type UpdateSecretsErrorCode = SharedUpdateSecretsErrorCode | VaultContextErrorCode
 

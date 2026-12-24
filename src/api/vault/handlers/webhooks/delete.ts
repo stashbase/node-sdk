@@ -8,7 +8,7 @@ async function deleteWebhook(
 ): Promise<ApiResponse<null, GetWebhookErrorCode>> {
   return await client.sendApiRequest<null, GetWebhookErrorCode>({
     method: 'DELETE',
-    path: `/v1/environment/webhooks/${webhookId}`,
+    path: `/v1/vault/webhooks/${webhookId}`,
   })
 }
 

@@ -3,7 +3,7 @@ import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
 import { UpdateWebhookErrorCode as SharedUpdateWebhookErrorCode } from '../../../../types/errors/webhooks'
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { UpdateWebhookData } from '../../../../types/webhooks'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type UpdateWebhookArgs = SingleWebhookVaultHandlerArgs<{
   data: UpdateWebhookData

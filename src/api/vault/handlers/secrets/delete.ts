@@ -7,7 +7,7 @@ async function deleteVaultSecrets(
   client: HttpClient,
   names: SecretName[]
 ): Promise<ApiResponse<DeleteSecretsResponse, DeleteSecretsErrorCode>> {
-  const path = '/v1/environment/secrets/delete'
+  const path = '/v1/vault/secrets/delete'
 
   return client.sendApiRequest<DeleteSecretsResponse, DeleteSecretsErrorCode>({
     method: 'POST',

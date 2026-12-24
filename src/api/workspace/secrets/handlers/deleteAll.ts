@@ -2,7 +2,7 @@ import { DeleteAllSecretsResponse } from '../../../../types/secrets'
 import { ApiResponse } from '../../../../http/response'
 import { VaultContextErrorCode, GenericApiErrorCode } from '../../../../types/errors'
 import { VaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type DeleteAllSecretsErrorCode = GenericApiErrorCode | VaultContextErrorCode
 

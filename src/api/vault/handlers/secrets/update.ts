@@ -20,7 +20,7 @@ async function updateSecrets(
 ): Promise<ApiResponse<UpdateSecretsResponse, UpdateSecretsErrorCode>> {
   return await client.sendApiRequest<UpdateSecretsResponse, UpdateSecretsErrorCode>({
     method: 'PATCH',
-    path: '/v1/environment/secrets',
+    path: '/v1/vault/secrets',
     data,
   })
 }

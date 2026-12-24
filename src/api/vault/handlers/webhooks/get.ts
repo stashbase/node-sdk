@@ -23,7 +23,7 @@ async function getWebhook<T extends boolean>(
 
   return client.sendApiRequest<WebhookWithConditionalSecret<T>, GetWebhookErrorCode>({
     method: 'GET',
-    path: `/v1/environment/webhooks/${webhookId}`,
+    path: `/v1/vault/webhooks/${webhookId}`,
     query: includeSecret === true ? { include_secret: true } : undefined,
   })
 }

@@ -20,7 +20,7 @@ async function listWebhooks(
 
   return await client.sendApiRequest<ListWebhooksResponse, ListWebhooksErrorCode>({
     method: 'GET',
-    path: '/v1/environment/webhooks',
+    path: '/v1/vault/webhooks',
     query: Object.keys(query).length > 0 ? query : undefined,
   })
 }

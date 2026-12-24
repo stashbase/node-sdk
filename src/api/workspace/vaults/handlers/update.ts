@@ -39,7 +39,7 @@ export async function updateVault(
 ): Promise<ApiResponse<null, UpdateVaultErrorCode>> {
   return await client.sendApiRequest<null, UpdateVaultErrorCode>({
     method: 'PATCH',
-    path: `/v1/projects/${vaultIdentifier}`,
+    path: `/v1/vaults/${vaultIdentifier}`,
     data,
   })
 }

@@ -11,7 +11,6 @@ import {
 import { PaginationMetadata } from '../../../../types/pagination'
 import { Vault } from '../../../../types/vaults'
 import { stringToSnakeCase } from '../../../../utils/serializer'
-import { ApiVault, mapResponse, toVault } from '../../../../utils/vaultTranslation'
 
 export type ListVaultsOpts = {
   /** The current page number (min 1, max 1000, default 1). */
@@ -28,11 +27,6 @@ export type ListVaultsOpts = {
 
 type ListVaultsResponse = {
   data: Array<Vault>
-  pagination: PaginationMetadata
-}
-
-type ApiListVaultsResponse = {
-  data: Array<ApiVault>
   pagination: PaginationMetadata
 }
 
@@ -70,11 +64,9 @@ export async function listVaults(
     query.order = options.order
   }
 
-  const response = await client.sendApiRequest<ApiListVaultsResponse, ListVaultsErrorCode>({
+  return await client.sendApiRequest<ListVaultsResponse, ListVaultsErrorCode>({
     method: 'GET',
-    path: `/v1/projects`,
+    path: `/v1/vaults`,
     query: Object.keys(query).length > 0 ? query : undefined,
   })
-
-  return mapResponse(response, ({ data, pagination }) => ({ data: data.map(toVault), pagination }))
 }

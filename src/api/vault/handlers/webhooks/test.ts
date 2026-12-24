@@ -9,7 +9,7 @@ async function testWebhook(
 ): Promise<ApiResponse<TestWebhookResponse, TestWebhookErrorCode>> {
   return await client.sendApiRequest<TestWebhookResponse, TestWebhookErrorCode>({
     method: 'POST',
-    path: `/v1/environment/webhooks/${webhookId}/test`,
+    path: `/v1/vault/webhooks/${webhookId}/test`,
   })
 }
 

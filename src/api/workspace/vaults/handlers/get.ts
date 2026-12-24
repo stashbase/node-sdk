@@ -3,7 +3,6 @@ import { ApiResponse } from '../../../../http/response'
 import { VaultNotFoundErrorCode, GenericApiErrorCode } from '../../../../types/errors'
 import { InvalidVaultIdentifierErrorCode } from '../../../../types/errors/vaults'
 import { Vault } from '../../../../types/vaults'
-import { ApiVault, mapResponse, toVault } from '../../../../utils/vaultTranslation'
 
 type GetVaultErrorCode = GenericApiErrorCode | VaultNotFoundErrorCode | InvalidVaultIdentifierErrorCode
 
@@ -11,10 +10,8 @@ export async function getVault(
   client: HttpClient,
   name: string
 ): Promise<ApiResponse<Vault, GetVaultErrorCode>> {
-  const response = await client.sendApiRequest<ApiVault, GetVaultErrorCode>({
+  return await client.sendApiRequest<Vault, GetVaultErrorCode>({
     method: 'GET',
-    path: `/v1/projects/${name}`,
+    path: `/v1/vaults/${name}`,
   })
-
-  return mapResponse(response, toVault)
 }

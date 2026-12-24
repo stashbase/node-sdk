@@ -3,7 +3,7 @@ import { Webhook } from '../../../../types/webhooks'
 import { ApiResponse } from '../../../../http/response'
 import { GetWebhookErrorCode as SharedGetWebhookErrorCode } from '../../../../types/errors/webhooks'
 import { VaultContextErrorCode } from '../../../../types/errors'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type GetWebhookErrorCode = SharedGetWebhookErrorCode | VaultContextErrorCode
 

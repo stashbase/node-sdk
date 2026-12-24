@@ -13,7 +13,7 @@ async function createSecrets(
   client: HttpClient,
   data: CreateSecretsData
 ): Promise<ApiResponse<CreateSecretsResponse, CreateSecretsErrorCode>> {
-  const path = '/v1/environment/secrets'
+  const path = '/v1/vault/secrets'
 
   return client.sendApiRequest<CreateSecretsResponse, CreateSecretsErrorCode>({
     method: 'POST',

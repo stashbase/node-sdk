@@ -4,7 +4,7 @@ import { CreateWebhookData } from '../../../../types/webhooks'
 import { WebhookWithSigningSecret } from '../../../../types/webhooks'
 import { VaultHandlerArgs } from '../../../../types/arguments'
 import { VaultContextErrorCode } from '../../../../types/errors'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type CreateWebhookArgs = VaultHandlerArgs<{
   data: CreateWebhookData

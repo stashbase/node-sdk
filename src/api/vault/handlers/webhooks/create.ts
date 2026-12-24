@@ -9,7 +9,7 @@ async function createWebhook(
 ): Promise<ApiResponse<WebhookWithSigningSecret, CreateWebhookErrorCode>> {
   return await client.sendApiRequest<WebhookWithSigningSecret, CreateWebhookErrorCode>({
     method: 'POST',
-    path: '/v1/environment/webhooks',
+    path: '/v1/vault/webhooks',
     data,
   })
 }

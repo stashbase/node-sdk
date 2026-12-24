@@ -13,7 +13,7 @@ async function deleteVault(
 ): Promise<ApiResponse<DeleteVaultsResponseData, DeleteVaultsErrorCode>> {
   return await client.sendApiRequest<DeleteVaultsResponseData, DeleteVaultsErrorCode>({
     method: 'DELETE',
-    path: `/v1/projects/${name}`,
+    path: `/v1/vaults/${name}`,
   })
 }
 

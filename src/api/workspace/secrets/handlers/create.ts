@@ -7,7 +7,7 @@ import { ApiResponse } from '../../../../http/response'
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { CreateSecretsErrorCode as SharedCreateSecretsErrorCode } from '../../../../types/errors/secrets'
 import { VaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type CreateSecretsErrorCode = SharedCreateSecretsErrorCode | VaultContextErrorCode
 

@@ -12,7 +12,7 @@ async function updateWebhookStatus(
 ): Promise<ApiResponse<null, UpdateWebhookStatusErrorCode>> {
   return await client.sendApiRequest<null, UpdateWebhookStatusErrorCode>({
     method: 'PATCH',
-    path: `/v1/environment/webhooks/${webhookId}/status`,
+    path: `/v1/vault/webhooks/${webhookId}/status`,
     data: { enabled },
   })
 }

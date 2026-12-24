@@ -3,7 +3,7 @@ import { UpsertSecretsItem, UpsertSecretsResponse } from '../../../../types/secr
 import { VaultContextErrorCode } from '../../../../types/errors'
 import { UpsertSecretsErrorCode as SharedUpsertSecretsErrorCode } from '../../../../types/errors/secrets'
 import { VaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type UpsertSecretsErrorCode = SharedUpsertSecretsErrorCode | VaultContextErrorCode
 

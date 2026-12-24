@@ -7,7 +7,7 @@ import {
 import { ApiResponse } from '../../../../http/response'
 import { VaultContextErrorCode, GenericApiErrorCode } from '../../../../types/errors'
 import { VaultHandlerArgs } from '../../../../types/arguments'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 type ListSecretsErrorCode = GenericApiErrorCode | VaultContextErrorCode
 type ListSecretsBaseArgs = VaultHandlerArgs<{ options?: ListSecretsOptions }>

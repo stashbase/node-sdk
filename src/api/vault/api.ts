@@ -138,7 +138,7 @@ class CurrentVaultClient {
   async load(options?: LoadVaultOptions) {
     return await loadSecrets<GenericApiErrorCode>({
       client: this.httpClient,
-      path: '/v1/environment/secrets',
+      path: '/v1/vault/secrets',
       options,
     })
   }

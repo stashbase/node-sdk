@@ -1,23 +1,5 @@
 import crypto from 'crypto'
-import { toVaultId } from '../utils/vaultTranslation'
 import { Event, VerifyWebhookPayload, WebhookVerificationResult } from './types'
-
-/** What Stashbase sends: a vault is called `project` there, next to its hidden environment. */
-type ReceivedEvent = Omit<Event, 'data'> & {
-  data: {
-    workspace: Event['data']['workspace']
-    project: Event['data']['vault']
-  }
-}
-
-const toEvent = (received: ReceivedEvent): Event => {
-  const { workspace, project } = received.data
-
-  return {
-    ...received,
-    data: { workspace, vault: { id: toVaultId(project.id), name: project.name } },
-  }
-}
 
 const createSignature = (data: string, timestamp: number, secret: string): string => {
   const signature = crypto.createHmac('sha256', secret).update(`${timestamp}.${data}`).digest('hex')
@@ -115,10 +97,10 @@ const verifyWebhook = (
       !(payload instanceof Uint8Array) &&
       !Buffer.isBuffer(payload)
     ) {
-      return { error: null, success: true, event: toEvent(payload as ReceivedEvent) }
+      return { error: null, success: true, event: payload as Event }
     }
 
-    const event = toEvent(JSON.parse(rawPayload) as ReceivedEvent)
+    const event = JSON.parse(rawPayload) as Event
     return { error: null, success: true, event }
   } catch (e) {
     return { error: 'invalid_payload', success: false, event: null }

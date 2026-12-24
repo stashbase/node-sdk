@@ -12,7 +12,7 @@ async function getWebhookLog(
 
   return await client.sendApiRequest<WebhookLogDetails, GetWebhookLogErrorCode>({
     method: 'GET',
-    path: `/v1/environment/webhooks/${webhookId}/logs/${webhookLogId}`,
+    path: `/v1/vault/webhooks/${webhookId}/logs/${webhookLogId}`,
   })
 }
 

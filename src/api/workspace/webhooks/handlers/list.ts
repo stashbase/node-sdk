@@ -8,7 +8,7 @@ import {
   InvalidWebhookSortByErrorCode,
 } from '../../../../types/errors/webhooks'
 import { stringToSnakeCase } from '../../../../utils/serializer'
-import { vaultPath } from '../../../../utils/vaultTranslation'
+import { vaultPath } from '../../../../utils/vaultPath'
 
 export type ListWebhooksErrorCode =
   | VaultContextErrorCode
