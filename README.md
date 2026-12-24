@@ -30,7 +30,7 @@ npm install @stashbase/node-sdk
 
 ## Usage
 
-For full documentation, please visit [Stashbase Node SDK](https://docs.stashbase.dev/node-sdk).
+For full documentation, please visit [Stashbase Node SDK](https://docs.stashbase.dev/libraries/node/overview).
 
 Here are some common usage examples for the Stashbase Node SDK:
 
