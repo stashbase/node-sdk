@@ -1,5 +1,5 @@
 import { assert, describe, test, vi } from 'vitest'
-import { createEnvironmentClient, createWorkspaceClient } from '../../../src'
+import { createVaultClient, createWorkspaceClient } from '../../../src'
 
 describe('client.options.hooks', () => {
   test('workspace client exposes hooks in options and allows runtime update', async () => {
@@ -25,11 +25,11 @@ describe('client.options.hooks', () => {
     assert.equal(beforeRequest.mock.calls.length, 1)
   })
 
-  test('environment client exposes hooks in options and allows runtime update', async () => {
+  test('vault client exposes hooks in options and allows runtime update', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(
-        new Response(JSON.stringify({ data: { scope: 'environment' } }), {
+        new Response(JSON.stringify({ data: { scope: 'vault' } }), {
           status: 200,
           headers: { 'Content-Type': 'application/json' },
         })
@@ -37,7 +37,7 @@ describe('client.options.hooks', () => {
     )
 
     const beforeRequest = vi.fn()
-    const client = createEnvironmentClient('test-api-key')
+    const client = createVaultClient('test-api-key')
 
     assert.equal(client.options.hooks, undefined)
 

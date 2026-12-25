@@ -7,8 +7,7 @@ test('lists webhook logs', async () => {
 
   const { data, error } = await client
     .webhooks({
-      project: workspaceTestConfig.project,
-      environment: workspaceTestConfig.environment,
+      vault: workspaceTestConfig.vault,
     })
     .listLogs(workspaceTestConfig.webhookId, {
       page: 1,

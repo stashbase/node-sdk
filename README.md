@@ -4,7 +4,7 @@ The official Node.js SDK for integrating [Stashbase](https://stashbase.dev) into
 
 **Features:**
 
-- Manage projects, environments, and secrets from Node.js
+- Manage vaults, secrets and webhooks from Node.js
 - Inject secrets into your process environment
 - Simple, promise-based API
 - Zero non-development dependencies (security-focused runtime footprint)
@@ -14,6 +14,7 @@ The official Node.js SDK for integrating [Stashbase](https://stashbase.dev) into
 
 - [Installation](#installation)
 - [Usage](#usage)
+- [Upgrading from 0.7](#upgrading-from-07)
 - [License](#license)
 
 ## Installation
@@ -29,7 +30,7 @@ npm install @stashbase/node-sdk
 
 ## Usage
 
-For full documentation, please visit [Stashbase Node SDK](https://docs.stashbase.dev/node-sdk).
+For full documentation, please visit [Stashbase Node SDK](https://docs.stashbase.dev/libraries/node/overview).
 
 Here are some common usage examples for the Stashbase Node SDK:
 
@@ -44,7 +45,7 @@ import { createClient } from '@stashbase/node-sdk'
 
 const client = createClient({
   apiKey: process.env.STASHBASE_API_KEY,
-  scope: 'workspace', // or "environment"
+  scope: 'workspace', // or "vault"
   timeoutMs: 5000, // optional, hard capped at 10000
   retries: 3, // optional, at most 3 total attempts (hard capped at 10)
   hooks: {
@@ -53,7 +54,7 @@ const client = createClient({
     onError: ({ error }) => console.error('[error]', error),
   }, // optional
 })
-console.log(client.scope) // "workspace" or "environment"
+console.log(client.scope) // "workspace" or "vault"
 ```
 
 ### Workspace client
@@ -77,75 +78,69 @@ const client = createWorkspaceClient(process.env.STASHBASE_API_KEY, {
 })
 ```
 
-#### List project
+#### List vaults
 
 ```js
-const { data, error } = await client.projects.list()
+const { data, error } = await client.vaults.list()
 ```
 
-#### Create environment
+#### Create vault
 
 ```js
-const { data, error } = await client.environments({ project: 'project-name' }).create({
+const { data, error } = await client.vaults.create({
   name: 'api-dev',
 })
 ```
 
-#### Bind workspace context
+#### List secrets in a vault
 
 ```js
-const ctx = client.withContext({
-  project: 'project-name',
-  environment: 'dev',
-})
+const { data, error } = await client.secrets({ vault: 'api-dev' }).list()
+```
+
+#### Bind a vault
+
+Use `withContext` when you make several calls for the same vault.
+
+```js
+const ctx = client.withContext({ vault: 'api-dev' })
 
 const { data, error } = await ctx.secrets.list()
 ```
 
-#### Get workspace secret metadata
+#### Get secret metadata
 
 ```js
-const ctx = client.withContext({
-  project: 'project-name',
-  environment: 'dev',
-})
-
 const { data, error } = await ctx.secrets.getMetadata('HOST')
 ```
 
-#### List workspace secrets metadata
+#### List secrets metadata
 
 ```js
-const ctx = client.withContext({
-  project: 'project-name',
-  environment: 'dev',
-})
-
 const { data, error } = await ctx.secrets.listMetadata()
 ```
 
-#### Load environment
+#### Load a vault
 
-This method will load the environment and inject the secrets into the process.
+This method loads the secrets of a vault and injects them into the process.
 
 ```js
-// using workspace client
-const { error } = await client.environments({ project: 'project-name' }).load('api-dev')
+const { error } = await client.vaults.load('api-dev')
 ```
 
-### Environment client
+### Vault client
 
-Use environment client to manage resources in a specific environment, using Environment Account API key.
+Use the vault client to work with a single vault, using its vault API key.
 
 ```js
-import { createEnvironmentClient } from '@stashbase/node-sdk'
+import { createVaultClient } from '@stashbase/node-sdk'
 
-const client = createEnvironmentClient(process.env.STASHBASE_ENV_API_KEY)
-console.log(client.scope) // "environment"
+const client = createVaultClient(process.env.STASHBASE_VAULT_API_KEY)
+console.log(client.scope) // "vault"
 ```
 
 ```js
-const client = createEnvironmentClient(process.env.STASHBASE_ENV_API_KEY, {
+const client = createVaultClient(process.env.STASHBASE_VAULT_API_KEY, {
   timeoutMs: 5000, // optional, hard capped at 10000
   retries: 3, // optional, at most 3 total attempts (hard capped at 10)
   hooks: {
@@ -204,7 +199,7 @@ const controller = new AbortController()
 
 const response = await client
   .withRequestOptions({ signal: controller.signal, timeoutMs: 2000 })
-  .projects.list()
+  .vaults.list()
 ```
 
 Cancelled and timed-out requests return the stable SDK error codes `request.aborted` and `request.timed_out`, respectively.
@@ -214,7 +209,7 @@ Cancelled and timed-out requests return the stable SDK error codes `request.abor
 Every SDK method returns an `ApiResponse` shape:
 
 ```ts
-const response = await client.projects.get('project-name')
+const response = await client.vaults.get('vault-name')
 
 if (!response.ok) {
   console.error(response.error.code, response.error.message, response.status)
@@ -227,12 +222,12 @@ console.log(response.data)
 You can also branch on stable error codes:
 
 ```ts
-const response = await client.projects.get('project-name')
+const response = await client.vaults.get('vault-name')
 
 if (!response.ok) {
   switch (response.error.code) {
-    case 'resource.project_not_found':
-      console.log('Project does not exist')
+    case 'resource.vault_not_found':
+      console.log('Vault does not exist')
       break
     case 'auth.unauthorized':
       console.log('API key is invalid or missing permissions')
@@ -243,18 +238,18 @@ if (!response.ok) {
 }
 ```
 
-#### Get environment details
+#### Get vault details
 
 ```js
-const { data, error } = await client.environment.get()
+const { data, error } = await client.vault.get()
 ```
 
-#### Load environment
+#### Load the vault
 
-This method will load the environment and inject the secrets into the process.
+This method loads the secrets of the vault and injects them into the process.
 
 ```js
-const { error } = await client.environment.load()
+const { error } = await client.vault.load()
 ```
 
 #### List secrets
@@ -263,13 +258,13 @@ const { error } = await client.environment.load()
 const { data, error } = await client.secrets.list()
 ```
 
-#### Get environment secret metadata
+#### Get secret metadata
 
 ```js
 const { data, error } = await client.secrets.getMetadata('HOST')
 ```
 
-#### List environment secrets metadata
+#### List secrets metadata
 
 ```js
 const { data, error } = await client.secrets.listMetadata()
@@ -282,6 +277,32 @@ All public SDK types are exported from the package root.
 ```ts
 import type { Secret, ListSecretsResponse, GenericApiErrorCode, SecretErrors } from '@stashbase/node-sdk'
 ```
+
+## Upgrading from 0.7
+
+Version 0.8 replaces projects and environments with vaults. A vault is one flat list of secrets. The old names are gone, so update your code when you upgrade:
+
+| 0.7 | 0.8 |
+| --- | --- |
+| `client.projects` | `client.vaults` |
+| `client.environments({ project }).load('dev')` | `client.vaults.load('vault-name')` |
+| `client.secrets({ project, environment })` | `client.secrets({ vault })` |
+| `client.webhooks({ project, environment })` | `client.webhooks({ vault })` |
+| `client.searchSecrets({ project, ... })` | `client.searchSecrets({ vault, ... })` |
+| `client.withContext({ project, environment })` | `client.withContext({ vault })` |
+| `createEnvironmentClient(key)` | `createVaultClient(key)` |
+| `client.environment.load()` | `client.vault.load()` |
+| `createClient({ scope: 'environment' })` | `createClient({ scope: 'vault' })` |
+
+Also changed:
+
+- Error codes say vault, for example `resource.project_not_found` is now `resource.vault_not_found`.
+- IDs of vaults start with `vault_`. IDs that start with `proj_` are still accepted.
+- `whoami()` returns the type `vault_api_key` instead of `environment_account`, with a `vault` instead of a `project`.
+- `searchSecrets()` no longer returns `environments`.
+- Events returned by `verifyWebhook()` have `data.vault` instead of `data.project` and `data.environment`. The body Stashbase sends has changed the same way.
+
+API keys you already have keep working.
 
 ## Contributing
 

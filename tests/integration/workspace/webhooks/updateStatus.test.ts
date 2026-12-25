@@ -7,8 +7,7 @@ test('disables webhook', async () => {
 
   const { data, error } = await client
     .webhooks({
-      project: workspaceTestConfig.project,
-      environment: workspaceTestConfig.environment,
+      vault: workspaceTestConfig.vault,
     })
     .disable(workspaceTestConfig.webhookId)
 

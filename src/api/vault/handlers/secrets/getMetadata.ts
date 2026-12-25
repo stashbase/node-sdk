@@ -1,0 +1,16 @@
+import { HttpClient } from '../../../../http/client'
+import { ApiResponse } from '../../../../http/response'
+import { GetSecretErrorCode } from '../../../../types/errors/secrets'
+import { GetSecretMetadataResponse } from '../../../../types/secrets'
+
+async function getSecretMetadata(
+  client: HttpClient,
+  name: string
+): Promise<ApiResponse<GetSecretMetadataResponse, GetSecretErrorCode>> {
+  return client.sendApiRequest<GetSecretMetadataResponse, GetSecretErrorCode>({
+    method: 'GET',
+    path: `/v1/vault/secrets/${name}/metadata`,
+  })
+}
+
+export { getSecretMetadata }

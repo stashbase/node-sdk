@@ -7,8 +7,7 @@ test('gets webhook log', async () => {
 
   const { data, error } = await client
     .webhooks({
-      project: workspaceTestConfig.project,
-      environment: workspaceTestConfig.environment,
+      vault: workspaceTestConfig.vault,
     })
     .getLog(workspaceTestConfig.webhookId, workspaceTestConfig.webhookLogId)
 

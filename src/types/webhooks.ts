@@ -63,7 +63,7 @@ export interface ListWebhookLogsResponse {
   pagination: PaginationMetadata
 }
 
-export interface CreateWebhookData {
+export type CreateWebhookData = {
   /** The target URL of the webhook (must use HTTPS). */
   url: string
   /** Whether the webhook is enabled or not (default: false). */

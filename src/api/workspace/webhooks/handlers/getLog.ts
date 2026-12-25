@@ -1,16 +1,17 @@
 import { ApiResponse } from '../../../../http/response'
-import { SingleWebhookProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
 import { WebhookLogDetails } from '../../../../types/webhooks'
 import { GetWebhookLogErrorCode as SharedGetWebhookLogErrorCode } from '../../../../types/errors/webhooks'
-import { EnvironmentContextErrorCode } from '../../../../types/errors'
+import { VaultContextErrorCode } from '../../../../types/errors'
+import { vaultPath } from '../../../../utils/vaultPath'
 
-export type GetWebhookLogErrorCode = SharedGetWebhookLogErrorCode | EnvironmentContextErrorCode
+export type GetWebhookLogErrorCode = SharedGetWebhookLogErrorCode | VaultContextErrorCode
 
 async function getWebhookLog(
-  args: SingleWebhookProjectEnvHandlerArgs<{ webhookLogId: string }>
+  args: SingleWebhookVaultHandlerArgs<{ webhookLogId: string }>
 ): Promise<ApiResponse<WebhookLogDetails, GetWebhookLogErrorCode>> {
-  const { client, project, environment, webhookId, webhookLogId } = args
-  const path = `/v1/projects/${project}/environments/${environment}/webhooks/${webhookId}/logs/${webhookLogId}`
+  const { client, vault, webhookId, webhookLogId } = args
+  const path = `${vaultPath(vault)}/webhooks/${webhookId}/logs/${webhookLogId}`
 
   return await client.sendApiRequest<WebhookLogDetails, GetWebhookLogErrorCode>({
     method: 'GET',

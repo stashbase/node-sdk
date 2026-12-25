@@ -1,6 +1,6 @@
 {
   "name": "@stashbase/node-sdk",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Official Node.js SDK for integrating Stashbase into your application.",
   "repository": {
     "type": "git",

@@ -1,4 +1,4 @@
-import { UpdateSecretsData } from '../api/environments/handlers/secrets/update'
+import { UpdateSecretsData } from '../api/vault/handlers/secrets/update'
 import { ApiError } from '../http/response'
 import {
   duplicateNewSecretNamesError,
@@ -46,16 +46,12 @@ function isAlphanumericWithHyphensAndUnderscores(inputString: string): boolean {
 
 export const removeOuterNewlines = (str: string) => str.replace(/^\n+|\n+$/g, '')
 
-const isValidProjectName = (projectName: string) =>
-  projectName.length >= 2 &&
-  projectName.length <= 40 &&
-  isAlphanumericWithHyphensAndUnderscores(projectName)
+const isValidVaultName = (vaultName: string) =>
+  vaultName.length >= 2 &&
+  vaultName.length <= 40 &&
+  isAlphanumericWithHyphensAndUnderscores(vaultName)
 
-const isValidProjectIdentifier = isValidProjectName
-
-const isValidEnvironmentName = isValidProjectName
-
-export const isValidEnvironmentIdentifier = isValidEnvironmentName
+const isValidVaultIdentifier = isValidVaultName
 
 //
 function isAlphanumericUppercaseWithUnderscore(inputString: string): boolean {
@@ -64,19 +60,19 @@ function isAlphanumericUppercaseWithUnderscore(inputString: string): boolean {
   return !pattern.test(inputString)
 }
 
-type Resource = 'project' | 'environment' | 'webhook' | 'webhookLog'
+type Resource = 'vault' | 'webhook' | 'webhookLog'
 
-const resourcePrefixes = {
-  project: 'proj_',
-  webhook: 'whk_',
-  webhookLog: 'whlog_',
-  environment: 'env_',
+const resourcePrefixes: Record<Resource, string[]> = {
+  // IDs of vaults started with `proj_` before, the API still accepts both
+  vault: ['vault_', 'proj_'],
+  webhook: ['whk_'],
+  webhookLog: ['whlog_'],
 }
 
 export const isResourceIdFormat = (resource: Resource, input: string) => {
-  const prefix = resourcePrefixes[resource]
+  const prefix = resourcePrefixes[resource].find((value) => input.startsWith(value))
 
-  if (!input.startsWith(prefix)) {
+  if (prefix === undefined) {
     return false
   }
 
@@ -394,9 +390,8 @@ const isValidWebhookUrl = (url: string): boolean => {
 }
 
 export {
-  isValidProjectName,
-  isValidProjectIdentifier,
-  isValidEnvironmentName,
+  isValidVaultName,
+  isValidVaultIdentifier,
   isValidSecretName,
   isValidWebhookUrl,
 }

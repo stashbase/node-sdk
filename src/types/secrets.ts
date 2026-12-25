@@ -67,8 +67,6 @@ export interface ListSecretsQueryParams {
   include_value?: boolean
   /** If true, expands all referenced secrets to their values. */
   expand_refs?: true
-  /** A comma-separated list of environment properties to return (id, created_at, name, description) or boolean for all properties. */
-  include_environment?: string
   /** A string specifying which properties to omit from the response. */
   omit?: string
   /** A string specifying which secrets to include in the response. */
@@ -86,19 +84,12 @@ export interface SearchSecretsQueryParams {
   include_value?: true
 }
 
-export interface SearchSecretsEnvironment {
-  id?: string
-  name: string
-}
-
 export interface SearchSecretsByNameItem {
   secretValue: string | null
-  environments: Array<SearchSecretsEnvironment>
 }
 
 export interface SearchSecretsByValueItem {
   secretName: SecretName
-  environments: Array<SearchSecretsEnvironment>
 }
 
 export type SearchSecretsResponse = Array<SearchSecretsByNameItem> | Array<SearchSecretsByValueItem>

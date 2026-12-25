@@ -1,4 +1,4 @@
-import { invalidEnvironmentIdentifierError, invalidProjectIdentifierError } from '../../../errors'
+import { invalidVaultIdentifierError } from '../../../errors'
 import {
   invalidSecretNameError,
   invalidSecretNamesError,
@@ -8,7 +8,7 @@ import {
 } from '../../../errors/secrets'
 import { HttpClient } from '../../../http/client'
 import { ApiResponse, responseFailure } from '../../../http/response'
-import { EnvironmentContextErrorCode } from '../../../types/errors'
+import { VaultContextErrorCode } from '../../../types/errors'
 import {
   GetSecretErrorCode,
   ListExcludeSecretsErrorCode,
@@ -31,8 +31,7 @@ import {
 } from '../../../types/secrets'
 import {
   formatSecretsInputArray,
-  isValidEnvironmentIdentifier,
-  isValidProjectIdentifier,
+  isValidVaultIdentifier,
   isValidSecretName,
   validateCreateSecretsInput,
   validateSecretNames,
@@ -52,51 +51,35 @@ import { updateSecrets } from './handlers/update'
 
 export class SecretsAPI {
   private httpClient: HttpClient
-  public project: string
-  public environment: string
+  public vault: string
 
-  public constructor(httpClient: HttpClient, project: string, environment?: string) {
+  public constructor(httpClient: HttpClient, vault: string) {
     this.httpClient = httpClient
-    this.project = project
-    this.environment = environment ?? ''
+    this.vault = vault
   }
 
   private getHandlerArgs() {
-    return { client: this.httpClient, project: this.project, environment: this.environment }
+    return { client: this.httpClient, vault: this.vault }
   }
 
-  private validateProjectIdentifier() {
-    const { project } = this
+  private validateIdentifier() {
+    const { vault } = this
 
-    if (!isValidProjectIdentifier(project)) {
-      const error = invalidProjectIdentifierError
-      return error
-    }
-  }
-
-  private validateIdentifiers() {
-    const { project, environment } = this
-
-    if (!isValidProjectIdentifier(project)) {
-      const error = invalidProjectIdentifierError
-      return error
-    }
-
-    if (!isValidEnvironmentIdentifier(environment)) {
-      const error = invalidEnvironmentIdentifierError
+    if (!isValidVaultIdentifier(vault)) {
+      const error = invalidVaultIdentifierError
       return error
     }
   }
 
   /**
-   * Retrieves a single secret by its name from a specific project and environment.
+   * Retrieves a single secret by its name from a specific vault.
    *
    * @param name - The name of the secret to retrieve.
    * @param options - Optional parameters for retrieving the secret.
    * @returns A promise that resolves to the secret object or an error response.
    */
   async get(name: SecretName, options?: GetSecretOptions) {
-    const validationError = this.validateIdentifiers()
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     if (!isValidSecretName(name)) {
@@ -115,8 +98,8 @@ export class SecretsAPI {
    */
   async getMetadata(
     name: SecretName
-  ): Promise<ApiResponse<GetSecretMetadataResponse, GetSecretErrorCode | EnvironmentContextErrorCode>> {
-    const validationError = this.validateIdentifiers()
+  ): Promise<ApiResponse<GetSecretMetadataResponse, GetSecretErrorCode | VaultContextErrorCode>> {
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     if (!isValidSecretName(name)) {
@@ -128,42 +111,42 @@ export class SecretsAPI {
   }
 
   /**
-   * Lists operational metadata for all visible secrets in a project environment.
+   * Lists operational metadata for all visible secrets in a vault.
    *
    * @returns A promise that resolves to a metadata list or an error response.
    */
   async listMetadata(): Promise<
-    ApiResponse<ListSecretsMetadataResponse, ListSecretsErrorCode | EnvironmentContextErrorCode>
+    ApiResponse<ListSecretsMetadataResponse, ListSecretsErrorCode | VaultContextErrorCode>
   > {
-    const validationError = this.validateIdentifiers()
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     return await listSecretsMetadata({ ...this.getHandlerArgs() })
   }
 
   /**
-   * Lists all secrets for a specific project and environment.
+   * Lists all secrets for a specific vault.
    *
    * @param options - Optional parameters for listing secrets.
    * @returns A promise that resolves to an array of secret objects or an error response.
    */
   async list(options?: ListSecretsOptions) {
-    const validationError = this.validateIdentifiers()
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     return await listSecrets({ ...this.getHandlerArgs(), options })
   }
 
   /**
-   * Searches secrets in a specific project by exact name or value.
+   * Searches secrets in a specific vault by exact name or value.
    *
    * @param options - Search options equivalent to CLI `secrets search`.
    * @returns A promise that resolves to searched secrets or an error response.
    */
   async searchSecrets(
     options: SearchSecretsOptions
-  ): Promise<ApiResponse<SearchSecretsResponse, SearchSecretsErrorCode | EnvironmentContextErrorCode>> {
-    const validationError = this.validateProjectIdentifier()
+  ): Promise<ApiResponse<SearchSecretsResponse, SearchSecretsErrorCode | VaultContextErrorCode>> {
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     const name = options?.name
@@ -184,11 +167,11 @@ export class SecretsAPI {
       return responseFailure(error)
     }
 
-    return await searchSecrets({ client: this.httpClient, project: this.project, options })
+    return await searchSecrets({ client: this.httpClient, vault: this.vault, options })
   }
 
   /**
-   * Lists specific secrets for a project and environment.
+   * Lists specific secrets for a vault.
    *
    * @param only - An array of secret names to retrieve.
    * @param options - Optional parameters for listing secrets.
@@ -197,8 +180,8 @@ export class SecretsAPI {
   async listOnly(
     only: SecretName[],
     options?: ListSecretsOptions
-  ): Promise<ApiResponse<ListSecretsResponse, ListOnlySecretsErrorCode | EnvironmentContextErrorCode>> {
-    const identifierValidationError = this.validateIdentifiers()
+  ): Promise<ApiResponse<ListSecretsResponse, ListOnlySecretsErrorCode | VaultContextErrorCode>> {
+    const identifierValidationError = this.validateIdentifier()
     if (identifierValidationError) return responseFailure(identifierValidationError)
 
     if (!Array.isArray(only) || only.length === 0) {
@@ -217,7 +200,7 @@ export class SecretsAPI {
   }
 
   /**
-   * Lists secrets for a project and environment, excluding secrets with specified names.
+   * Lists secrets for a vault, excluding secrets with specified names.
    *
    * @param exclude - An array of secret names to exclude from the response.
    * @param options - Optional parameters for listing secrets.
@@ -226,8 +209,8 @@ export class SecretsAPI {
   async listExclude(
     exclude: SecretName[],
     options?: ListSecretsOptions
-  ): Promise<ApiResponse<ListSecretsResponse, ListExcludeSecretsErrorCode | EnvironmentContextErrorCode>> {
-    const validationError = this.validateIdentifiers()
+  ): Promise<ApiResponse<ListSecretsResponse, ListExcludeSecretsErrorCode | VaultContextErrorCode>> {
+    const validationError = this.validateIdentifier()
     if (validationError) return responseFailure(validationError)
 
     if (!Array.isArray(exclude) || exclude.length === 0) {
@@ -246,7 +229,7 @@ export class SecretsAPI {
   }
 
   /**
-   * Creates new secrets in a specific project and environment.
+   * Creates new secrets in a specific vault.
    *
    * @param data - The secret data to create.
    * @returns A promise that resolves to an object containing the count of created secrets and any duplicate names, or an error response.
@@ -264,13 +247,13 @@ export class SecretsAPI {
   }
 
   /**
-   * Upserts secrets in a specific project and environment, creating missing ones and overwriting existing ones with the same names.
+   * Upserts secrets in a specific vault, creating missing ones and overwriting existing ones with the same names.
    *
    * @param data - The secret data to upsert.
    * @returns A promise that resolves to null on success or an error response.
    */
   async upsert(data: UpsertSecretsItem[]) {
-    const identifierValidationError = this.validateIdentifiers()
+    const identifierValidationError = this.validateIdentifier()
     if (identifierValidationError) return responseFailure(identifierValidationError)
 
     const formattedData = formatSecretsInputArray(data)
@@ -284,13 +267,13 @@ export class SecretsAPI {
   }
 
   /**
-   * Updates existing secrets in a specific project and environment.
+   * Updates existing secrets in a specific vault.
    *
    * @param data - The secret data to update.
    * @returns A promise that resolves to an object containing the count of updated secrets and any names not found, or an error response.
    */
   async update(data: UpdateSecretsItem[]) {
-    const identifierValidationError = this.validateIdentifiers()
+    const identifierValidationError = this.validateIdentifier()
     if (identifierValidationError) return responseFailure(identifierValidationError)
 
     const formattedData = formatSecretsInputArray(data)
@@ -304,13 +287,13 @@ export class SecretsAPI {
   }
 
   /**
-   * Deletes specific secrets from a project and environment.
+   * Deletes specific secrets from a vault.
    *
    * @param names - An array of secret names to remove.
    * @returns A promise that resolves to an object containing the count of deleted secrets and any names not found, or an error response.
    */
   async delete(names: SecretName[]) {
-    const identifierValidationError = this.validateIdentifiers()
+    const identifierValidationError = this.validateIdentifier()
     if (identifierValidationError) return responseFailure(identifierValidationError)
 
     if (names.length === 0) {
@@ -329,12 +312,12 @@ export class SecretsAPI {
   }
 
   /**
-   * Deletes all secrets from a specific project and environment.
+   * Deletes all secrets from a specific vault.
    *
    * @returns A promise that resolves to an object containing the count of deleted secrets, or an error response.
    */
   async deleteAll() {
-    const identifierValidationError = this.validateIdentifiers()
+    const identifierValidationError = this.validateIdentifier()
     if (identifierValidationError) return responseFailure(identifierValidationError)
 
     return await deleteAllSecrets(this.getHandlerArgs())

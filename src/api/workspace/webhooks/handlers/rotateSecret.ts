@@ -1,17 +1,18 @@
 import { ApiResponse } from '../../../../http/response'
 import { WebhookSigningSecret } from '../../../../types/webhooks'
-import { SingleWebhookProjectEnvHandlerArgs } from '../../../../types/arguments'
+import { SingleWebhookVaultHandlerArgs } from '../../../../types/arguments'
 import { GetWebhookErrorCode as SharedGetWebhookErrorCode } from '../../../../types/errors/webhooks'
-import { EnvironmentContextErrorCode } from '../../../../types/errors'
+import { VaultContextErrorCode } from '../../../../types/errors'
+import { vaultPath } from '../../../../utils/vaultPath'
 
-export type RotateWebhookSigningSecretArgs = SingleWebhookProjectEnvHandlerArgs<undefined>
-export type RotateWebhookSigningSecretErrorCode = SharedGetWebhookErrorCode | EnvironmentContextErrorCode
+export type RotateWebhookSigningSecretArgs = SingleWebhookVaultHandlerArgs<undefined>
+export type RotateWebhookSigningSecretErrorCode = SharedGetWebhookErrorCode | VaultContextErrorCode
 
 async function rotateWebhookSigningSecret(
   args: RotateWebhookSigningSecretArgs
 ): Promise<ApiResponse<WebhookSigningSecret, RotateWebhookSigningSecretErrorCode>> {
-  const { client, project, environment, webhookId } = args
-  const path = `/v1/projects/${project}/environments/${environment}/webhooks/${webhookId}/signing-secret`
+  const { client, vault, webhookId } = args
+  const path = `${vaultPath(vault)}/webhooks/${webhookId}/signing-secret`
 
   return await client.sendApiRequest<WebhookSigningSecret, RotateWebhookSigningSecretErrorCode>({
     method: 'POST',

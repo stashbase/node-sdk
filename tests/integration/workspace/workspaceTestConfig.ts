@@ -7,10 +7,8 @@ const requireEnv = (name: string): string => {
 }
 
 export const workspaceTestConfig = {
-  project: requireEnv('VITE_TEST_WORKSPACE_PROJECT'),
-  missingProject: requireEnv('VITE_TEST_WORKSPACE_MISSING_PROJECT'),
-  environment: requireEnv('VITE_TEST_WORKSPACE_ENVIRONMENT'),
-  missingEnvironment: requireEnv('VITE_TEST_WORKSPACE_MISSING_ENVIRONMENT'),
+  vault: requireEnv('VITE_TEST_WORKSPACE_VAULT'),
+  missingVault: requireEnv('VITE_TEST_WORKSPACE_MISSING_VAULT'),
   webhookId: requireEnv('VITE_TEST_WORKSPACE_WEBHOOK_ID'),
   webhookLogId: requireEnv('VITE_TEST_WORKSPACE_WEBHOOK_LOG_ID'),
 }

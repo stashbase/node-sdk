@@ -10,7 +10,7 @@ async function getCurrentAuthDetails(
 ): Promise<ApiResponse<CurrentAuthResponse, GetCurrentAuthDetailsErrorCode>> {
   return await client.sendApiRequest<CurrentAuthResponse, GetCurrentAuthDetailsErrorCode>({
     method: 'GET',
-    path: '/v1/whoami',
+    path: '/v2/whoami',
   })
 }
 
