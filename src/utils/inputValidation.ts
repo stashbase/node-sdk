@@ -62,16 +62,17 @@ function isAlphanumericUppercaseWithUnderscore(inputString: string): boolean {
 
 type Resource = 'vault' | 'webhook' | 'webhookLog'
 
-const resourcePrefixes = {
-  vault: 'vault_',
-  webhook: 'whk_',
-  webhookLog: 'whlog_',
+const resourcePrefixes: Record<Resource, string[]> = {
+  // IDs of vaults started with `proj_` before, the API still accepts both
+  vault: ['vault_', 'proj_'],
+  webhook: ['whk_'],
+  webhookLog: ['whlog_'],
 }
 
 export const isResourceIdFormat = (resource: Resource, input: string) => {
-  const prefix = resourcePrefixes[resource]
+  const prefix = resourcePrefixes[resource].find((value) => input.startsWith(value))
 
-  if (!input.startsWith(prefix)) {
+  if (prefix === undefined) {
     return false
   }
 

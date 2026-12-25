@@ -18,7 +18,7 @@ export async function loadSecrets<TCode extends string>(args: {
   const { client, path, vault, options } = args
   const verbose = options?.verbose === true
 
-  const query: Record<string, string | boolean> = { omit: 'comment' }
+  const query: Record<string, string | boolean> = { include_value: true, omit: 'comment' }
 
   if (options?.expandRefs) {
     query.expand_refs = true
